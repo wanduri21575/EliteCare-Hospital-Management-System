@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITECARE HOSPITAL | Patient Registration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="brand">ELITECARE MEDICAL CENTER</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html" class="active">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="max-width: 480px; margin-top: 3rem;">
+        <section class="card">
+            <h3>Create Patient Account</h3>
+            <p style="font-size: 0.9rem; color: #555; margin-bottom: 1rem;">Register to book specialist appointments and track your visits.</p>
+            <div id="regError" class="error-text" style="display:none; margin-bottom: 1rem;"></div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Full Name:</label>
+                    <input type="text" id="regName" placeholder="e.g. Joy Wangechi" required minlength="3">
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">Email Address:</label>
+                    <input type="email" id="regEmail" placeholder="e.g. joy@gmail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPhone">Phone Number:</label>
+                    <input type="tel" id="regPhone" placeholder="e.g. 0712345678" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Password (min 6 characters):</label>
+                    <input type="password" id="regPassword" placeholder="Create a password" required minlength="6">
+                </div>
+
+                <div class="form-group">
+                    <label for="regConfirm">Confirm Password:</label>
+                    <input type="password" id="regConfirm" placeholder="Re-enter password" required>
+                </div>
+
+                <button type="submit" class="btn btn-full">Register & Continue</button>
+            </form>
+
+            <p style="margin-top: 1.2rem; text-align: center; font-size: 0.9rem;">
+                Already have an account? <a href="login.html">Sign In here</a>
+            </p>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById('regError');
+            errEl.style.display = 'none';
+
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirm').value;
+
+            if (password !== confirm) {
+                errEl.textContent = 'Passwords do not match.';
+                errEl.style.display = 'block';
+                return;
+            }
+
+            const res = await fetch('auth.php?action=register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    fullName: document.getElementById('regName').value.trim(),
+                    email: document.getElementById('regEmail').value.trim(),
+                    phone: document.getElementById('regPhone').value.trim(),
+                    password: password
+                })
+            });
+
+            const result = await res.json();
+            if (result.success) {
+                window.location.href = 'appointments.html';
+            } else {
+                errEl.textContent = result.error || 'Registration failed.';
+                errEl.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
