@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITECARE HOSPITAL | Staff & Patient Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="brand">ELITECARE MEDICAL CENTER</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.html" class="active">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="max-width: 480px; margin-top: 3rem;">
+        <section class="card">
+            <h3>Portal Sign In</h3>
+            <p id="cookieBanner" style="font-size: 0.9rem; color: #555; margin-bottom: 1rem;"></p>
+            <div id="loginError" class="error-text" style="display:none; margin-bottom: 1rem;"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address:</label>
+                    <input type="email" id="loginEmail" placeholder="e.g. name@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required>
+                </div>
+
+                <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+                    <input type="checkbox" id="rememberMe" style="width:auto;">
+                    <label for="rememberMe" style="margin:0;">Remember my email (Cookie)</label>
+                </div>
+
+                <button type="submit" class="btn btn-full">Sign In</button>
+                <p style="margin-top: 1rem; text-align: center; font-size: 0.9rem;">
+                    New patient? <a href="register.html">Create an account</a>
+                </p>
+            </form>
+
+            <div style="margin-top: 1.5rem; font-size: 0.85rem; background: #f4f7f9; padding: 10px; border-radius: 6px;">
+                <strong>Portal Accounts:</strong><br>
+                • <strong>Admin:</strong> <code>admin@elitecare.com</code> / <code>Admin21575@%</code><br>
+               
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Read saved cookie info from PHP
+            const statusRes = await fetch('auth.php?action=status');
+            const status = await statusRes.json();
+
+            if (status.remember_email) {
+                document.getElementById('loginEmail').value = status.remember_email;
+                document.getElementById('rememberMe').checked = true;
+            }
+            if (status.last_login && status.last_login !== 'First visit') {
+                document.getElementById('cookieBanner').textContent = `Last login (from cookie): ${status.last_login}`;
+            }
+
+            document.getElementById('loginForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const res = await fetch('auth.php?action=login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: document.getElementById('loginEmail').value.trim(),
+                        password: document.getElementById('loginPassword').value,
+                        remember: document.getElementById('rememberMe').checked
+                    })
+                });
+
+                const result = await res.json();
+                if (result.success) {
+                    if (result.role === 'Admin') {
+                         window.location.href = 'admin.html';
+                    } else {
+                         window.location.href = 'appointments.html';
+                        }
+                    // Redirect based on user role
+                    if (result.role === 'Patient') {
+                        window.location.href = 'appointments.html';
+                    } else if (result.role === 'Doctor') {
+                        window.location.href = 'appointments.html';
+                    } else {
+                        window.location.href = 'billing.html'; // Admin gets full access
+                    }
+                } else {
+                    const errEl = document.getElementById('loginError');
+                    errEl.textContent = result.error || 'Login failed';
+                    errEl.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

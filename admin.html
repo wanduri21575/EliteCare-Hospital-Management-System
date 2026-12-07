@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITECARE HOSPITAL | Admin Control Panel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="brand">ELITECARE MEDICAL CENTER</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="appointments.html">Appointments</a></li>
+                <li><a href="billing.html">Billing</a></li>
+                <li><a href="admin.html" class="active">Admin Panel</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; margin-bottom:1.5rem;">
+            <div class="card"><h4>Total Users</h4><p id="statUsers" style="font-size:1.6rem; font-weight:bold;">0</p></div>
+            <div class="card"><h4>Total Appointments</h4><p id="statAppts" style="font-size:1.6rem; font-weight:bold;">0</p></div>
+            <div class="card"><h4>Collected Revenue (KSh)</h4><p id="statRev" style="font-size:1.6rem; font-weight:bold; color:#198754;">0.00</p></div>
+        </div>
+
+        <div class="grid-2">
+            <section class="card">
+                <h3>Register New Staff / Patient</h3>
+                <div id="userSuccess" class="success-banner" style="display:none;">✅ User account created!</div>
+                <form id="addUserForm">
+                    <div class="form-group">
+                        <label>Full Name:</label>
+                        <input type="text" id="newFullName" required placeholder="e.g. Dr. Peter Mwangi">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address:</label>
+                        <input type="email" id="newEmail" required placeholder="e.g. peter@elitecare.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone:</label>
+                        <input type="text" id="newPhone" placeholder="e.g. 0712345678">
+                    </div>
+                    <div class="form-group">
+                        <label>Password:</label>
+                        <input type="password" id="newPassword" required placeholder="Set initial password">
+                    </div>
+                    <div class="form-group">
+                        <label>Role:</label>
+                        <select id="newRole">
+                            <option value="patient">Patient</option>
+                            <option value="Doctor">Doctor</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-full">Create Account</button>
+                </form>
+            </section>
+
+            <section class="card">
+                <h3>Registered System Users</h3>
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr>
+                    </thead>
+                    <tbody id="usersTableBody"></tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <script src="validation.js"></script>
+</body>
+</html>
